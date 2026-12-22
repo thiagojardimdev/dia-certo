@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
-import { porcento, reais } from "@/lib/dinheiro";
+import { useId, useLayoutEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import { lerCampo, paraCampo, porcento, reais } from "@/lib/dinheiro";
 import { ATIVIDADES, CONFERIDO_EM, contaSimples, custoFuncionario, LIMITE_CONTA_SIMPLES, PATROES, type Atividade, type LinhaConta, type Patrao } from "@/lib/fiscal";
 import { whats } from "@/lib/escritorio";
 import { LIMITE_MEI, limiteAbrindoEm, meiEm2027 } from "@/lib/mei";
@@ -48,9 +48,32 @@ function Duas({ campos, folha }: { campos: ReactNode; folha: ReactNode }) {
   );
 }
 
-/** Valor em reais inteiros; o estado guarda centavos. */
+/** Campo de valor com milhar automático e centavos opcionais; quem usa recebe centavos. */
 function Dinheiro({ rotulo, ajuda, valor, mudar }: { rotulo: string; ajuda?: string; valor: number; mudar: (v: number) => void }) {
   const id = useId();
+  const [texto, setTexto] = useState(() => paraCampo(valor));
+  const campo = useRef<HTMLInputElement>(null);
+  const cursor = useRef<number | null>(null);
+
+  // o ponto de milhar entra e sai sozinho: conta algarismos e vírgula para o cursor não pular
+  useLayoutEffect(() => {
+    if (cursor.current === null || !campo.current) return;
+    let pos = 0;
+    for (let faltam = cursor.current; faltam > 0 && pos < texto.length; pos++) if (texto[pos] !== ".") faltam--;
+    campo.current.setSelectionRange(pos, pos);
+    cursor.current = null;
+  }, [texto]);
+
+  function digitar(e: ChangeEvent<HTMLInputElement>) {
+    const { value, selectionStart } = e.target;
+    const apagando = e.nativeEvent instanceof InputEvent && e.nativeEvent.inputType.startsWith("delete");
+    const lido = lerCampo(value, texto, apagando);
+    const fim = selectionStart === null || selectionStart === value.length;
+    cursor.current = fim ? lido.texto.length : value.slice(0, selectionStart).replace(/[^\d,]/g, "").length;
+    setTexto(lido.texto);
+    mudar(lido.centavos);
+  }
+
   return (
     <div>
       <label htmlFor={id} className="text-lg font-extrabold">
@@ -68,10 +91,12 @@ function Dinheiro({ rotulo, ajuda, valor, mudar }: { rotulo: string; ajuda?: str
         <input
           id={id}
           aria-describedby={ajuda ? `${id}-a` : undefined}
-          inputMode="numeric"
+          ref={campo}
+          inputMode="decimal"
           autoComplete="off"
-          value={valor ? (valor / 100).toLocaleString("pt-BR") : ""}
-          onChange={(e) => mudar(Number(e.target.value.split(",")[0].replace(/\D/g, "").slice(0, 9)) * 100)}
+          value={texto}
+          onChange={digitar}
+          onBlur={() => setTexto(paraCampo(valor))}
           className="titulo numeros w-full bg-transparent px-3 py-2.5 text-5xl"
         />
       </div>
