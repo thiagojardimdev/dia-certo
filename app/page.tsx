@@ -5,6 +5,7 @@ import { Calculadoras } from "./components/Calculadoras";
 import { Documentos } from "./components/Documentos";
 import { Folhinha } from "./components/Folhinha";
 import { Mudancas } from "./components/Mudancas";
+import { Contato, Duvidas, Mes, Quem } from "./components/Secoes";
 import { Topo } from "./components/Topo";
 
 async function FolhinhaDeHoje() {
@@ -40,7 +41,12 @@ export default function Pagina() {
             <Documentos />
           </div>
         </section>
+
+        <Mes />
+        <Quem />
+        <Duvidas />
       </main>
+      <Contato />
     </>
   );
 }

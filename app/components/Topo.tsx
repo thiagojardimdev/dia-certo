@@ -5,6 +5,8 @@ const LINKS = [
   ["#contas", "Fazer a conta"],
   ["#mudancas", "O que muda em 2027"],
   ["#documentos", "Documentos"],
+  ["#mes", "Como funciona"],
+  ["#duvidas", "Dúvidas"],
 ];
 
 export function Topo() {
