@@ -22,6 +22,9 @@ h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--color-petroleo); outline-offset: 3px; }
 .no-petroleo :focus-visible { outline-color: var(--color-marca); }
+/* campo de valor: um contorno só, na própria borda da caixa */
+.campo:focus-within { border-color: var(--color-petroleo); box-shadow: inset 0 0 0 1px var(--color-petroleo); }
+.campo input:focus { outline: none; }
 ::selection { background: var(--color-marca); color: var(--color-tinta); }
 
 @utility titulo {

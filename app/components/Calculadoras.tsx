@@ -61,7 +61,7 @@ function Dinheiro({ rotulo, ajuda, valor, mudar }: { rotulo: string; ajuda?: str
           {ajuda}
         </p>
       )}
-      <div className="mt-2 flex items-center border-2 border-tinta bg-folha focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-petroleo">
+      <div className="campo mt-2 flex items-center border-2 border-tinta bg-folha">
         <span aria-hidden className="titulo pl-4 text-3xl text-cinza">
           R$
         </span>
@@ -72,7 +72,7 @@ function Dinheiro({ rotulo, ajuda, valor, mudar }: { rotulo: string; ajuda?: str
           autoComplete="off"
           value={valor ? (valor / 100).toLocaleString("pt-BR") : ""}
           onChange={(e) => mudar(Number(e.target.value.split(",")[0].replace(/\D/g, "").slice(0, 9)) * 100)}
-          className="titulo numeros w-full bg-transparent px-3 py-2.5 text-5xl outline-none"
+          className="titulo numeros w-full bg-transparent px-3 py-2.5 text-5xl"
         />
       </div>
     </div>
