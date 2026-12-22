@@ -3,6 +3,7 @@ import { Marca } from "./Marca";
 
 const LINKS = [
   ["#contas", "Fazer a conta"],
+  ["#documentos", "Documentos"],
 ];
 
 export function Topo() {
