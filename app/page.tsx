@@ -4,6 +4,7 @@ import { chave, hojeEmMinas } from "@/lib/datas";
 import { Calculadoras } from "./components/Calculadoras";
 import { Documentos } from "./components/Documentos";
 import { Folhinha } from "./components/Folhinha";
+import { Mudancas } from "./components/Mudancas";
 import { Topo } from "./components/Topo";
 
 async function FolhinhaDeHoje() {
@@ -29,6 +30,8 @@ export default function Pagina() {
             <Calculadoras />
           </div>
         </section>
+
+        <Mudancas />
 
         <section id="documentos" className="bg-folha py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
