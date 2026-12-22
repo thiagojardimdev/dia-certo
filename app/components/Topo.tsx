@@ -1,7 +1,8 @@
 import { DEMO, whats } from "@/lib/escritorio";
 import { Marca } from "./Marca";
 
-const LINKS: [string, string][] = [
+const LINKS = [
+  ["#contas", "Fazer a conta"],
 ];
 
 export function Topo() {
